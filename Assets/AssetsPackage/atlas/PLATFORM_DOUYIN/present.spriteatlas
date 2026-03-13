@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: present
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: e2dd212977070224abd52148871d74f5, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 2b2f58f30c0e27a44b74872ad30aae95: 21300000
+    - 118529640641e7a41893a1ce68526a32: 21300000
+    - 6b976a6426a43004b8a5370b337bf2d5: 21300000
+    - b8372aa5cf650ff4282412a60200e92b: 21300000
+    - fb785dfafc7ccf4458e0ca718a6c6165: 21300000
+    - 7186acdbf8c8c2847b852adbd26d128d: 21300000
+    - 99f9204c59e43464e8e6589bf157bf85: 21300000
+    - 4694d88d86c65bb4d8a3fe1594367493: 21300000
+    - 5ffd511f6f546bf499628b4e1edb4d1a: 21300000
+    - bf69c0dfa59b44d43a454af97dcb1935: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 2b2f58f30c0e27a44b74872ad30aae95, type: 3}
+  - {fileID: 21300000, guid: 118529640641e7a41893a1ce68526a32, type: 3}
+  - {fileID: 21300000, guid: 6b976a6426a43004b8a5370b337bf2d5, type: 3}
+  - {fileID: 21300000, guid: b8372aa5cf650ff4282412a60200e92b, type: 3}
+  - {fileID: 21300000, guid: fb785dfafc7ccf4458e0ca718a6c6165, type: 3}
+  - {fileID: 21300000, guid: 7186acdbf8c8c2847b852adbd26d128d, type: 3}
+  - {fileID: 21300000, guid: 99f9204c59e43464e8e6589bf157bf85, type: 3}
+  - {fileID: 21300000, guid: 4694d88d86c65bb4d8a3fe1594367493, type: 3}
+  - {fileID: 21300000, guid: 5ffd511f6f546bf499628b4e1edb4d1a, type: 3}
+  - {fileID: 21300000, guid: bf69c0dfa59b44d43a454af97dcb1935, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 5
+  - 2
+  - 99
+  - 7
+  - 9
+  - 8
+  - 6
+  - 3
+  - mofang
+  - 4
+  m_RenderDataMap: {}
+  m_Tag: present
+  m_IsVariant: 0

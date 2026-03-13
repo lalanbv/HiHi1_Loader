@@ -1,0 +1,176 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+using System.IO;
+using System.Linq;
+using System.Text;
+
+public class AssetBundleNameHelper
+{
+    /// <summary>
+    /// 忽略列表,文件夹打包列表
+    /// </summary>
+    private static string m_strRootPath = "Assets/AssetsPackage/";
+    private static string m_configAssetPath = "Assets/Editor/Builder/ABNameFilterAsset.asset";
+    private static ABNameFilterConfig asset = null;
+
+    private static string CutRootPath(string strPath)
+    {
+        return strPath.Replace(m_strRootPath, "");
+    }
+
+    private static void InitAsset()
+    {
+        if (asset == null)
+        {
+            asset = AssetDatabase.LoadAssetAtPath<ABNameFilterConfig>(m_configAssetPath);
+        }
+        asset.Init();
+    }
+
+    [MenuItem("Build(New)/刷新AB名字", false, 50)]
+    public static void DoRefreshAssetBundleName()
+    {
+        m_listPlatformAssets.Clear();
+        string strResPath = Path.Combine(Application.dataPath, "AssetsPackage");
+        InitAsset();
+        SeachFolder(strResPath);
+        SavePlatformAsset();
+
+        AssetDatabase.Refresh();
+    }
+
+    [MenuItem("Build(New)/清除Art路径下的ABName", false, 51)]
+    public static void ClearABNameInArt()
+    {
+        string strArt = Path.Combine(Application.dataPath, "Art");
+
+        string[] arrFiles = Directory.GetFiles(strArt, "*.*", SearchOption.AllDirectories).Where(str => !str.EndsWith(".meta")).ToArray();
+
+        int nLen = arrFiles.Length;
+        for (int i = 0; i < nLen; i++)
+        {
+            string strLocalPath = PathUtil.TransLocalPath(arrFiles[i]);
+            AssetImporter assetImport = AssetImporter.GetAtPath(strLocalPath);
+            if (assetImport == null)
+            {
+                Debug.LogError("AssetBundleNameHelper ResetFileAssetName, can not load : " + strLocalPath);
+                return;
+            }
+            string abName = assetImport.assetBundleName;
+            if (!string.IsNullOrEmpty(abName))
+            {
+                Debug.Log(strLocalPath);
+                assetImport.assetBundleName = null;
+                assetImport.SaveAndReimport();
+            }
+        }
+
+        AssetDatabase.Refresh();
+    }
+
+    private static void SeachFolder(string strFolder, bool hasFilterDir = false)
+    {
+        if (asset != null && asset.CheckDirIsFilter(strFolder))
+        {
+            Debug.LogError("文件夹路径 : " + strFolder + "已过滤");
+            hasFilterDir = true;
+        }
+        string[] arrFolders = Directory.GetDirectories(strFolder, "*.*", SearchOption.TopDirectoryOnly);
+        string[] arrFiles = Directory.GetFiles(strFolder, "*.*", SearchOption.TopDirectoryOnly).Where(str => !str.EndsWith(".meta")).ToArray();
+
+        for (int i = 0; i < arrFiles.Length; i++)
+        {
+            string strFilePath = CutRootPath(PathUtil.TransLocalPath(arrFiles[i]));
+            if (!hasFilterDir && !asset.CheckFileIsFilter(strFilePath))
+            {
+                ResetFileAssetName(strFilePath, true);
+            }
+            else
+            {
+                ResetFileAssetName(strFilePath, false);
+                Debug.LogError("文件路径 : " + strFilePath + "已过滤");
+            }
+        }
+
+        for (int i = 0; i < arrFolders.Length; i++)
+        {
+            string one = CutRootPath(PathUtil.TransLocalPath(arrFolders[i]));
+
+            //排除一些临时文件,隐藏文件
+            string lastName = Path.GetFileName(one);
+            if (lastName.Contains("."))
+            {
+                continue;
+            }
+
+            ResetFileAssetName(one, false);
+            SeachFolder(arrFolders[i], hasFilterDir);
+        }
+    }
+
+    public static void ResetFileAssetName(string strLocalPath, bool hasABName)
+    {
+        AssetImporter assetImport = AssetImporter.GetAtPath(m_strRootPath + strLocalPath);
+        if (assetImport == null)
+        {
+            Debug.LogError("AssetBundleNameHelper ResetFileAssetName, can not load : " + strLocalPath);
+            return;
+        }
+
+        string abName = assetImport.assetBundleName;
+
+        string strABName = null;
+        if (hasABName)
+        {
+            string strEx = Path.GetExtension(strLocalPath);
+            string strABName = strLocalPath;
+            if (string.IsNullOrEmpty(strEx))
+            {
+                strABName = strLocalPath + "ab";
+            }
+            else
+            {
+                strABName = strLocalPath.Replace(strEx, ".ab");
+            }
+            strABName = strABName.ToLower();
+
+            CollectPlatformAsset(strABName);
+        }
+
+        assetImport.SetAssetBundleNameAndVariant(strABName, null);
+
+        if (abName != assetImport.assetBundleName)
+        {
+            assetImport.SaveAndReimport();
+        }
+    }
+
+    //-------------------------
+
+    private static List<string> m_listPlatformAssets = new List<string>();
+
+    private static void CollectPlatformAsset(string strLocalPath)
+    {
+        if (!strLocalPath.Contains(PlatformDefine.KeyFolder))
+        {
+            return;
+        }
+        string strFileName = Path.GetFileNameWithoutExtension(strLocalPath);
+        m_listPlatformAssets.Add(strFileName);
+    }
+
+    private static void SavePlatformAsset()
+    {
+        StringBuilder strBuilder = new StringBuilder();
+        for (int i = 0; i < m_listPlatformAssets.Count; i++)
+        {
+            strBuilder.Append(m_listPlatformAssets[i]);
+            strBuilder.Append("\n");
+        }
+        string strSaveFile = Path.Combine(Application.streamingAssetsPath, "res", "config", "pal.png");
+        File.WriteAllText(strSaveFile, strBuilder.ToString(), Encoding.UTF8);
+    }
+
+}

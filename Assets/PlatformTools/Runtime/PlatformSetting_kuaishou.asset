@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36064a56c40064e64a500a2f4782ca38, type: 3}
+  m_Name: PlatformSetting_kuaishou
+  m_EditorClassIdentifier: 
+  PROJECT_NAME: ks720294467409300798
+  DEFINE_SYMBOLS: platform_kuaishou
+  LOGSYS_URL: https://dream-dance-speedy-admin-api-api-test.dream288.com/speedy/log/addLog
+  POINTSYS_URL: https://dream-dance-speedy-admin-api-api-test.dream288.com/speedy/log/addhhLog
+  CONFIG_URL: http://dream-dance-speedy.oss-cn-hangzhou.aliyuncs.com/dream-core-config
+  CONFIG_VERSION: config_5.5.4.txt
+  VERSION_CODE: 20142601030004
+  PLATFORM_ATLAS: {fileID: 4343727234628468602, guid: 6dae7d45667b7dc4481b2e76dcd441b3, type: 2}
